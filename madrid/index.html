@@ -514,6 +514,11 @@ body::before {
 
 .hidden { display: none !important; }
 </style>
+<style>
+.scelta-btns { display: flex; gap: 8px; margin: 10px 0 6px; }
+.scelta-btns .t-btn { flex: 1; }
+.scelta-meteo { display: inline-block; margin-top: 6px; font-size: 14px; }
+</style>
 </head>
 <body>
 
@@ -617,6 +622,15 @@ body::before {
     <div class="day-hero-date">Martedì 29 dicembre</div>
     <div class="day-hero-title">Madrid storica, Debod e flamenco</div>
     <div class="day-hero-sub">Tour · La Latina · San Ginés · Debod · Sala Temple</div>
+  </div>
+
+  <div class="pren-box todo" id="scelta-paseo">
+    <div class="pren-title">📝 Da decidere martedì sera: Paseo del Prado mercoledì o sabato?</div>
+    <div class="pren-item"><span class="pren-item-dot">●</span><div><strong>Mercoledì</strong> · Paseo del Prado prima della Gran Vía, che resta solo di esplorazione con la vista dall'El Corte Inglés di Callao. Sabato, dopo il Barrio de las Letras, ultimo giro di shopping sulla Gran Vía.</div></div>
+    <div class="pren-item"><span class="pren-item-dot">●</span><div><strong>Sabato</strong> · Paseo del Prado sabato mattina, prima del Barrio de las Letras. Mercoledì resta com'è.</div></div>
+    <div class="scelta-btns"><button class="t-btn small" data-v="mer">Mercoledì</button><button class="t-btn small" data-v="sab">Sabato</button></div>
+    <div class="t-note small" id="scelta-stato"></div>
+    <a class="scelta-meteo" href="https://www.aemet.es/es/eltiempo/prediccion/municipios/horas/madrid-id28079" target="_blank">🌦️ Previsioni ora per ora AEMET per Madrid</a>
   </div>
 
   <div class="section-label">Mattina</div>
@@ -790,7 +804,8 @@ body::before {
   <div class="day-hero" data-emoji="🛍️">
     <div class="day-hero-date">Mercoledì 30 dicembre</div>
     <div class="day-hero-title">Malasaña, Chueca e Gran Vía</div>
-    <div class="day-hero-sub">Malasaña · Chueca · San Antón · Gran Vía · 100 Montaditos</div>
+    <div data-scelta="sab" class="day-hero-sub">Malasaña · Chueca · San Antón · Gran Vía · 100 Montaditos</div>
+    <div data-scelta="mer" class="day-hero-sub">Malasaña · Chueca · San Antón · Paseo del Prado · Gran Vía · 100 Montaditos</div>
   </div>
 
   <div class="section-label">Malasaña</div>
@@ -923,7 +938,8 @@ body::before {
       </div>
     </div>
   </div>
-  <div class="section-label">Cibeles e Gran Vía</div>
+  <div class="section-label" data-scelta="sab">Cibeles e Gran Vía</div>
+  <div class="section-label" data-scelta="mer">Paseo del Prado e Gran Vía, solo esplorazione</div>
   <div class="tappa">
     <div class="tappa-header">
       <div class="tappa-icon-wrap">
@@ -935,6 +951,48 @@ body::before {
         <div class="tappa-desc">La fontana di Plaza de Cibeles.</div>
         <div class="maps-row">
           <a class="btn-m btn-dark" href="https://maps.google.com/?q=Fuente+de+Cibeles+Madrid" target="_blank">📍 Cibeles</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="mer">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-must">⛲</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Fuente de Neptuno</div>
+        <div class="tappa-desc">Da Cibeles si scende lungo il Paseo del Prado fino alla fontana di Neptuno.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Fuente+de+Neptuno+Madrid" target="_blank">📍 Neptuno</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="mer">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-default">🏛️</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Museo del Prado, da fuori</div>
+        <div class="tappa-desc">La facciata del museo sul Paseo del Prado.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Museo+del+Prado+Madrid" target="_blank">📍 Prado</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="mer">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-default">🌿</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Giardino verticale del CaixaForum</div>
+        <div class="tappa-desc">Paseo del Prado 36. Da qui si risale verso l'Edificio Metrópolis, dove comincia la Gran Vía.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=CaixaForum+Madrid" target="_blank">📍 CaixaForum</a>
         </div>
       </div>
     </div>
@@ -988,6 +1046,20 @@ body::before {
         <div class="tappa-desc">L'Edificio Carrión con l'insegna luminosa Schweppes e il Palacio de la Prensa, da fuori.</div>
         <div class="maps-row">
           <a class="btn-m btn-dark" href="https://maps.google.com/?q=Plaza+del+Callao+Madrid" target="_blank">📍 Callao</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="mer">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-must">🏙️</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">El Corte Inglés di Callao, vista dal 9° piano</div>
+        <div class="tappa-desc">Plaza de Callao 2: al 9° piano c'è il Gourmet Experience, il piano dei ristoranti con la terrazza su Callao e sulla Gran Vía. Oggi è solo esplorazione: lo shopping è sabato. Orario: la scheda Google dà 10:00-23:00, esMadrid 10:00-22:00.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=El+Corte+Ingles+Callao+Madrid" target="_blank">📍 El Corte Inglés</a>
         </div>
       </div>
     </div>
@@ -1056,7 +1128,7 @@ body::before {
   <div class="day-hero" data-emoji="🎆">
     <div class="day-hero-date">Giovedì 31 dicembre</div>
     <div class="day-hero-title">Lavapiés e Capodanno a Sol</div>
-    <div class="day-hero-sub">Lavapiés · San Fernando · Paseo del Prado · Plaza Mayor · Puerta del Sol</div>
+    <div class="day-hero-sub">Lavapiés · San Fernando · Plaza Mayor · Puerta del Sol</div>
   </div>
 
   <div class="section-label">Mattina a Lavapiés</div>
@@ -1148,59 +1220,16 @@ body::before {
       </div>
     </div>
   </div>
-  <div class="section-label">Paseo del Prado</div>
-  <div class="tappa">
-    <div class="tappa-header">
-      <div class="tappa-icon-wrap">
-        <div class="tappa-icon ic-default">🌿</div>
-        <span class="tappa-time">14:30</span>
-      </div>
-      <div class="tappa-content">
-        <div class="tappa-name">Giardino verticale del CaixaForum</div>
-        <div class="tappa-desc">Paseo del Prado 36, a 15 minuti a piedi da San Fernando.</div>
-        <div class="maps-row">
-          <a class="btn-m btn-dark" href="https://maps.google.com/?q=CaixaForum+Madrid" target="_blank">📍 CaixaForum</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="tappa">
-    <div class="tappa-header">
-      <div class="tappa-icon-wrap">
-        <div class="tappa-icon ic-default">🏛️</div>
-      </div>
-      <div class="tappa-content">
-        <div class="tappa-name">Museo del Prado, da fuori</div>
-        <div class="tappa-desc">La facciata del museo sul Paseo del Prado.</div>
-        <div class="maps-row">
-          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Museo+del+Prado+Madrid" target="_blank">📍 Prado</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="tappa">
-    <div class="tappa-header">
-      <div class="tappa-icon-wrap">
-        <div class="tappa-icon ic-must">⛲</div>
-      </div>
-      <div class="tappa-content">
-        <div class="tappa-name">Fuente de Neptuno</div>
-        <div class="tappa-desc">La fontana del Paseo del Prado, a pochi passi dal Museo del Prado.</div>
-        <div class="maps-row">
-          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Fuente+de+Neptuno+Madrid" target="_blank">📍 Neptuno</a>
-        </div>
-      </div>
-    </div>
-  </div>
   <div class="section-label">Pomeriggio in centro</div>
   <div class="tappa">
     <div class="tappa-header">
       <div class="tappa-icon-wrap">
         <div class="tappa-icon ic-default">🎄</div>
+        <span class="tappa-time">14:30</span>
       </div>
       <div class="tappa-content">
         <div class="tappa-name">Mercatino di Natale di Plaza Mayor</div>
-        <div class="tappa-desc">Da Neptuno sono 21 minuti a piedi. Ultimo giro tra presepi, addobbi e articoli scherzosi della vigilia: a Madrid il 31 si comprano parrucche e cappelli buffi prima di mezzanotte. Il 31 è vigilia di festivo, quindi il mercatino resta aperto fino alle 22:00.</div>
+        <div class="tappa-desc">Da San Fernando sono 15 minuti a piedi. Ultimo giro tra presepi, addobbi e articoli scherzosi della vigilia: a Madrid il 31 si comprano parrucche e cappelli buffi prima di mezzanotte. Il 31 è vigilia di festivo, quindi il mercatino resta aperto fino alle 22:00.</div>
         <div class="maps-row">
           <a class="btn-m btn-dark" href="https://maps.google.com/?q=Plaza+Mayor+Madrid" target="_blank">📍 Plaza Mayor</a>
         </div>
@@ -1239,7 +1268,7 @@ body::before {
     <div class="tappa-header">
       <div class="tappa-icon-wrap">
         <div class="tappa-icon ic-default">🏨</div>
-        <span class="tappa-time">19:00</span>
+        <span class="tappa-time">16:30</span>
       </div>
       <div class="tappa-content">
         <div class="tappa-name">Rientro in hotel e relax</div>
@@ -1254,7 +1283,7 @@ body::before {
     <div class="tappa-header">
       <div class="tappa-icon-wrap">
         <div class="tappa-icon ic-food">🍽️</div>
-        <span class="tappa-time">20:00</span>
+        <span class="tappa-time">19:30</span>
       </div>
       <div class="tappa-content">
         <span class="tappa-tag tag-todo">📝 Da decidere</span>
@@ -1389,8 +1418,10 @@ body::before {
 <div class="screen hidden" id="s5">
   <div class="day-hero" data-emoji="🧳">
     <div class="day-hero-date">Sabato 2 gennaio</div>
-    <div class="day-hero-title">Barrio de las Letras e partenza</div>
-    <div class="day-hero-sub">Barrio de las Letras · Preciados · Gran Vía · Volo 22:20</div>
+    <div data-scelta="sab" class="day-hero-title">Paseo del Prado, Letras e partenza</div>
+    <div data-scelta="mer" class="day-hero-title">Letras, Gran Vía e partenza</div>
+    <div data-scelta="sab" class="day-hero-sub">Neptuno · Prado · CaixaForum · Barrio de las Letras · Volo 22:20</div>
+    <div data-scelta="mer" class="day-hero-sub">Barrio de las Letras · Gran Vía · Volo 22:20</div>
   </div>
 
   <div class="section-label">Mattina</div>
@@ -1405,8 +1436,65 @@ body::before {
       </div>
     </div>
   </div>
+  <div class="tappa" data-scelta="sab">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-must">⛲</div>
+        <span class="tappa-time">10:00</span>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Fuente de Neptuno</div>
+        <div class="tappa-desc">Da Sol lungo la Carrera de San Jerónimo fino al Paseo del Prado.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Fuente+de+Neptuno+Madrid" target="_blank">📍 Neptuno</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="sab">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-default">🏛️</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Museo del Prado, da fuori</div>
+        <div class="tappa-desc">La facciata del museo sul Paseo del Prado.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Museo+del+Prado+Madrid" target="_blank">📍 Prado</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="sab">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-default">🌿</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Giardino verticale del CaixaForum</div>
+        <div class="tappa-desc">Paseo del Prado 36.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=CaixaForum+Madrid" target="_blank">📍 CaixaForum</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="section-label">Barrio de las Letras</div>
-  <div class="tappa">
+  <div class="tappa" data-scelta="sab">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-default">📜</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Calle de Lope de Vega, Calle de Cervantes e Calle del León</div>
+        <div class="tappa-desc">Si entra dal lato basso del quartiere.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Calle+de+Lope+de+Vega+Madrid" target="_blank">📍 Lope de Vega</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="mer">
     <div class="tappa-header">
       <div class="tappa-icon-wrap">
         <div class="tappa-icon ic-default">📜</div>
@@ -1449,7 +1537,21 @@ body::before {
       </div>
     </div>
   </div>
-  <div class="tappa">
+  <div class="tappa" data-scelta="mer">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-default">🛍️</div>
+      </div>
+      <div class="tappa-content">
+        <div class="tappa-name">Gran Vía, ultimo giro di shopping</div>
+        <div class="tappa-desc">Dal Barrio de las Letras si risale verso la Gran Vía per l'ultimo giro di negozi, al coperto se piove: il Primark di Gran Vía 32, l'El Corte Inglés di Callao e i negozi della via.</div>
+        <div class="maps-row">
+          <a class="btn-m btn-dark" href="https://maps.google.com/?q=Gran+Via+32+Madrid" target="_blank">📍 Gran Vía 32</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="sab">
     <div class="tappa-header">
       <div class="tappa-icon-wrap">
         <div class="tappa-icon ic-food">🍽️</div>
@@ -1459,6 +1561,19 @@ body::before {
         <span class="tappa-tag tag-todo">📝 Da decidere · locale</span>
         <div class="tappa-name">Pranzo nel Barrio de las Letras</div>
         <div class="tappa-desc">Una taverna in Calle de Jesús, Calle de Echegaray o intorno a Plaza de Santa Ana.</div>
+      </div>
+    </div>
+  </div>
+  <div class="tappa" data-scelta="mer">
+    <div class="tappa-header">
+      <div class="tappa-icon-wrap">
+        <div class="tappa-icon ic-food">🍽️</div>
+        <span class="tappa-time">13:30</span>
+      </div>
+      <div class="tappa-content">
+        <span class="tappa-tag tag-todo">📝 Da decidere · locale</span>
+        <div class="tappa-name">Pranzo in zona Gran Vía e Callao</div>
+        <div class="tappa-desc">Dopo lo shopping, un locale in zona Gran Vía e Callao, da decidere.</div>
       </div>
     </div>
   </div>
@@ -1839,6 +1954,28 @@ if ('serviceWorker' in navigator) {
   <div class="viewer-bar"><span id="viewer-title"></span><button class="t-btn small yellow" id="viewer-close">Chiudi</button></div>
   <img id="viewer-img" alt="">
 </div>
+<script>
+// Scelta di martedì: Paseo del Prado mercoledì o sabato. Si applica prima di itin.js, che numera le tappe e calcola gli spostamenti.
+(function () {
+  var K = 'mad-scelta-paseo', v = 'sab', saved = false, canStore = true;
+  try { var s = localStorage.getItem(K); if (s === 'mer' || s === 'sab') { v = s; saved = true; } } catch (e) { canStore = false; }
+  document.querySelectorAll('[data-scelta]').forEach(function (el) { if (el.getAttribute('data-scelta') !== v) el.remove(); });
+  var box = document.getElementById('scelta-paseo'); if (!box) return;
+  var URL = 'https://viaggi-es-default-rtdb.europe-west1.firebasedatabase.app/trips/mad26-7485153a66/scelta-paseo.json';
+  box.querySelectorAll('button[data-v]').forEach(function (b) { var on = b.getAttribute('data-v') === v; b.classList.toggle('yellow', on); b.classList.toggle('ghost', !on); });
+  document.getElementById('scelta-stato').textContent = 'Scelta attuale: ' + (v === 'mer' ? 'mercoledì' : 'sabato') + (saved ? '' : ' (non ancora decisa)');
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-v]'); if (!b) return;
+    var nv = b.getAttribute('data-v');
+    try { localStorage.setItem(K, nv); } catch (x) {}
+    fetch(URL, { method: 'PUT', body: JSON.stringify({ v: nv, ts: Date.now() }) }).catch(function () {}).then(function () { location.reload(); });
+  });
+  // la scelta fatta sull'altro telefono arriva dal database condiviso
+  if (canStore) fetch(URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (d && (d.v === 'mer' || d.v === 'sab') && d.v !== v) { try { localStorage.setItem(K, d.v); location.reload(); } catch (x) {} }
+  }).catch(function () {});
+})();
+</script>
 <script src="data-osm.js"></script>
 <script src="itin-data.js"></script>
 <script src="itin.js"></script>
